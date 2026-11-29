@@ -50,7 +50,7 @@ py -3.11 -m src.inference.engine_hf --image data/raw/sroie/img/000.jpg     # 原
 > 仓库里**不含** `data/` 与 `models/`（体积原因，已被 `.gitignore` 排除）。上面的下载命令跑完后
 > `pytest` 才会全绿（缺数据时依赖 SROIE 的 2 个用例会显式 skip，不会报错）。
 
-接口文档截图见 `reports/demo_api_docs.png`；用合成样例图实调 `/extract` 的返回见 `reports/demo_api_response.json`。
+接口文档截图见 `reports/demo_api_docs.png`；Swagger 里对合成样例图**实调 `/extract` 的请求+响应同屏截图**见 `reports/demo_api_extract.png`（返回 JSON 另存 `reports/demo_api_response.json`）。
 
 ## 目录结构
 

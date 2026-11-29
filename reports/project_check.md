@@ -2,7 +2,7 @@
 
 > 自动生成于 `py -3.11 scripts/check_project.py`，以 `reports/*.json` 为权威来源比对文档。
 
-> 结论：**46 通过 / 0 警告 / 0 失败**
+> 结论：**47 通过 / 0 警告 / 0 失败**
 
 | 级别 | 检查项 | 说明 |
 |---|---|---|
@@ -32,6 +32,7 @@
 | ✅ PASS | 报告 w3_kvquant.md | 存在 |
 | ✅ PASS | 报告 w3_prefix_cache.md | 存在 |
 | ✅ PASS | 报告 w4_serving.md | 存在 |
+| ✅ PASS | 报告 demo_api_extract.png | 存在 |
 | ✅ PASS | bf16 exact=0.8451 | 与 quant_summary.md 一致 |
 | ✅ PASS | bf16 norm=0.9501 | 与 quant_summary.md 一致 |
 | ✅ PASS | bnb4 exact=0.8304 | 与 quant_summary.md 一致 |

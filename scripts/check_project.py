@@ -55,6 +55,7 @@ REQUIRED_REPORTS = [
     "w3_kvquant.md",
     "w3_prefix_cache.md",
     "w4_serving.md",
+    "demo_api_extract.png",
 ]
 
 BANNED_TERMS = ["复试", "面试", "答辩", "浙大", "软院", "本科背景"]
