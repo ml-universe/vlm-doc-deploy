@@ -27,6 +27,8 @@
 - RTX 5060 Laptop **8GB**（Blackwell sm_120），torch 2.11 + CUDA 12.8
 - HuggingFace 被墙 → 模型/数据走 **ModelScope** / GitHub 镜像
 - transformers **v5.x**（`torch_dtype` 改名 `dtype`、`eval_strategy` 等）
+- 本项目用顶层 `src` 包。若本机同时以 editable 方式装了另一个同结构项目（如 SciTriple），
+  请统一用 `py -3.11 -m src.xxx` 运行，不要用 `py -3.11 src/xxx.py`——后者可能把 `import src` 解析到另一个项目。
 
 一步自检（应输出 `Python 3.11.x`；未下载数据时是 `46 passed, 2 skipped`，下载 SROIE 后是 `48 passed`）：
 
@@ -40,13 +42,15 @@ py -3.11 -m pytest tests/ -q
 ```bash
 py -3.11 -m pip install -e .                      # 可编辑安装，使 from src.xxx import ... 全局可用
 
-py -3.11 src/utils/model_download.py --model Qwen/Qwen2.5-VL-3B-Instruct   # 下载模型到 models/（约 7GB）
+py -3.11 -m src.utils.model_download --model Qwen/Qwen2.5-VL-3B-Instruct  # 下载模型到 models/（约 7GB）
 py -3.11 -m src.data.download_sroie                                       # 下载 SROIE 624 张到 data/raw/sroie/
 py -3.11 -m src.inference.engine_hf --image data/raw/sroie/img/000.jpg     # 原生推理冒烟
 ```
 
 > 仓库里**不含** `data/` 与 `models/`（体积原因，已被 `.gitignore` 排除）。上面的下载命令跑完后
 > `pytest` 才会全绿（缺数据时依赖 SROIE 的 2 个用例会显式 skip，不会报错）。
+
+接口文档截图见 `reports/demo_api_docs.png`；用合成样例图实调 `/extract` 的返回见 `reports/demo_api_response.json`。
 
 ## 目录结构
 
@@ -103,12 +107,12 @@ vlm-doc-deploy/
 py -3.11 -m pip install -e .                                       # 可编辑安装
 
 # 下载
-py -3.11 src/utils/model_download.py --model Qwen/Qwen2.5-VL-3B-Instruct
+py -3.11 -m src.utils.model_download --model Qwen/Qwen2.5-VL-3B-Instruct
 py -3.11 -m src.data.download_sroie                        # SROIE 624 张
 # XFUND 中文表单（跨域泛化，GitHub Release 下载，见 scripts/eval_xfund.py 头部说明）
 
 # 推理（合成样例图，无需先下载数据集；也可换成 data/raw/sroie/img/000.jpg）
-py -3.11 src/utils/sample_ticket.py                                        # 生成 data/raw/sample_ticket.png
+py -3.11 -m src.utils.sample_ticket                                        # 生成 data/raw/sample_ticket.png
 py -3.11 -m src.inference.engine_hf --image data/raw/sample_ticket.png
 py -3.11 -m scripts.run_w1_smoke --num_sroie 5             # 冒烟测试
 
@@ -122,8 +126,10 @@ py -3.11 -m scripts.eval_xfund --num_samples 50            # 跨域泛化（XFUN
 # 服务
 py -3.11 -m src.serving.app                                # FastAPI（bnb4 + /extract）
 
-# 测试
+# 测试与自检
 py -3.11 -m pytest
+py -3.11 scripts/check_project.py                # 7 维体检，写 reports/project_check.md
+py -3.11 scripts/check_project.py --skip-pytest  # 跳过单测，更快
 ```
 
 ## 环境约束
