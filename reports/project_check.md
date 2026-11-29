@@ -2,7 +2,7 @@
 
 > 自动生成于 `py -3.11 scripts/check_project.py`，以 `reports/*.json` 为权威来源比对文档。
 
-> 结论：**42 通过 / 0 警告 / 0 失败**
+> 结论：**46 通过 / 0 警告 / 0 失败**
 
 | 级别 | 检查项 | 说明 |
 |---|---|---|
@@ -42,10 +42,14 @@
 | ✅ PASS | bnb4 延迟均值=7.09 | 与 quant_summary.md 一致 |
 | ✅ PASS | bnb4 延迟中位=6.01 | 与 quant_summary.md 一致 |
 | ✅ PASS | bnb4 峰值显存=3710 | 与 quant_summary.md 一致 |
+| ✅ PASS | 中位加速比=2.84× | 与 quant_summary.md 一致 |
+| ✅ PASS | 均值加速比=2.76× | 与 quant_summary.md 一致 |
 | ✅ PASS | README bf16 exact | 0.8451 |
 | ✅ PASS | README bf16 norm | 0.9501 |
 | ✅ PASS | README bnb4 exact | 0.8304 |
 | ✅ PASS | README bnb4 norm | 0.9330 |
+| ✅ PASS | README 中位加速比 | ×2.84 |
+| ✅ PASS | README 均值加速比 | ×2.76 |
 | ✅ PASS | 文档卫生 | 无个人元叙述 / 本地绝对路径 / 明文密钥 |
 | ✅ PASS | .env | 不存在（交付包只带 .env.example） |
 

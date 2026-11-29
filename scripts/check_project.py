@@ -225,6 +225,9 @@ def check_doc_consistency(r: Result) -> None:
         "bnb4 延迟均值": f"{bnb4['latency_s_mean']:.2f}",
         "bnb4 延迟中位": f"{bnb4['latency_s_median']:.2f}",
         "bnb4 峰值显存": f"{round(bnb4['gpu_peak_mb_max'])}",
+        # 加速比按原始秒数计算（与 plot_quant_pareto.py 同口径），防止用表中舍入值反推出 2.85
+        "中位加速比": f"{bf16['latency_s_median'] / bnb4['latency_s_median']:.2f}×",
+        "均值加速比": f"{bf16['latency_s_mean'] / bnb4['latency_s_mean']:.2f}×",
     }
     summary = (REPORTS / "quant_summary.md").read_text(encoding="utf-8")
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
@@ -244,6 +247,12 @@ def check_doc_consistency(r: Result) -> None:
             r.ok(f"README {label}", f"{key:.4f}")
         else:
             r.warn(f"README {label}", f"{key:.4f} 未在 README 出现")
+
+    for label, value in (("中位加速比", "×2.84"), ("均值加速比", "×2.76")):
+        if value in readme:
+            r.ok(f"README {label}", value)
+        else:
+            r.warn(f"README {label}", f"{value} 未在 README 出现")
 
 
 def check_hygiene(r: Result) -> None:

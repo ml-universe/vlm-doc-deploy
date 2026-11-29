@@ -60,6 +60,23 @@ def summarize(rows: list[dict]) -> str:
             f"| {r['latency_s_mean']:.2f} | {r['latency_s_median']:.2f} "
             f"| {r['gpu_peak_mb_max']:.0f} | {r['loaded_gpu_allocated_mb']:.0f} |"
         )
+
+    bf16 = next((r for r in rows if r["quantization"] == "bf16"), None)
+    bnb4 = next((r for r in rows if r["quantization"] == "bnb4"), None)
+    if bf16 and bnb4:
+        # 加速比一律用未舍入的原始秒数计算，避免「17.1/6.0=2.85」这类显示值反推误差
+        med_ratio = bf16["latency_s_median"] / bnb4["latency_s_median"]
+        mean_ratio = bf16["latency_s_mean"] / bnb4["latency_s_mean"]
+        mem_drop = 1 - bnb4["gpu_peak_mb_max"] / bf16["gpu_peak_mb_max"]
+        lines += [
+            "",
+            (
+                f"> 相对 bf16：中位延迟 {bf16['latency_s_median']:.2f}s → {bnb4['latency_s_median']:.2f}s "
+                f"= **{med_ratio:.2f}×**；均值延迟 {bf16['latency_s_mean']:.2f}s → {bnb4['latency_s_mean']:.2f}s "
+                f"= **{mean_ratio:.2f}×**；峰值显存 −{mem_drop * 100:.0f}%。"
+            ),
+            "> 加速比按原始秒数计算（非表中舍入值）。",
+        ]
     return "\n".join(lines)
 
 
